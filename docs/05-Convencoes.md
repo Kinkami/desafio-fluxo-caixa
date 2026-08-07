@@ -1,0 +1,3 @@
+# Convenções
+
+> Documento em construção.
