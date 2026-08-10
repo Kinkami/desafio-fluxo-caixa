@@ -1,7 +1,5 @@
 # Roadmap
 
-> Documento em construção.
-
 ## Testes (ver [ADR-005](adr/ADR-005-Estrategia-de-Testes.md))
 
 - Implementar testes de Domain e Application.

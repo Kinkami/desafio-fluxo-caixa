@@ -1,6 +1,30 @@
 @FluxoCaixa.Api_HostAddress = http://localhost:5042
 
-GET {{FluxoCaixa.Api_HostAddress}}/weatherforecast/
+### Registrar lançamento
+POST {{FluxoCaixa.Api_HostAddress}}/api/lancamentos
+Content-Type: application/json
+
+{
+  "data": "AAAA-MM-DD",
+  "valor": 150.75,
+  "tipo": "Credito"
+}
+
+### Consultar lançamento por Id
+GET {{FluxoCaixa.Api_HostAddress}}/api/lancamentos/1
 Accept: application/json
 
-###
+### Listar lançamentos de uma data
+GET {{FluxoCaixa.Api_HostAddress}}/api/lancamentos?data=AAAA-MM-DD
+Accept: application/json
+
+### Listar datas que precisam consolidação
+GET {{FluxoCaixa.Api_HostAddress}}/api/consolidacoes/pendentes
+Accept: application/json
+
+### Consolidar uma data
+POST {{FluxoCaixa.Api_HostAddress}}/api/consolidacoes/AAAA-MM-DD
+
+### Consultar consolidação de uma data
+GET {{FluxoCaixa.Api_HostAddress}}/api/consolidacoes/AAAA-MM-DD
+Accept: application/json

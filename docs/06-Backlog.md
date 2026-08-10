@@ -1,7 +1,5 @@
 # Backlog
 
-> Documento em construção.
-
 ## Testes (ver [ADR-005](adr/ADR-005-Estrategia-de-Testes.md))
 
 - Testes de Domain: `LancamentoTests`, `ConsolidacaoDiariaTests`.

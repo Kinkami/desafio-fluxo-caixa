@@ -1,7 +1,5 @@
 # Arquitetura
 
-> Documento em construção.
-
 ## Persistência
 
 - Banco de dados: SQLite (arquivo, sem servidor externo).
