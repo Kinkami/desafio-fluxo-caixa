@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using FluxoCaixa.Api.ExceptionHandling;
+using FluxoCaixa.Application.Consolidacoes;
 using FluxoCaixa.Application.Lancamentos;
 using FluxoCaixa.Infrastructure;
 using FluxoCaixa.Infrastructure.Persistence;
@@ -15,6 +16,7 @@ builder.Services.AddExceptionHandler<DomainExceptionHandler>();
 
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<LancamentoService>();
+builder.Services.AddScoped<ConsolidacaoService>();
 
 builder.Services.AddInfrastructure(builder.Configuration);
 

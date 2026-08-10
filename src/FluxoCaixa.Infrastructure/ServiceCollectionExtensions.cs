@@ -23,6 +23,7 @@ public static class ServiceCollectionExtensions
         });
         services.AddSingleton<DatabaseInitializer>();
         services.AddScoped<ILancamentoRepository, LancamentoRepository>();
+        services.AddScoped<IConsolidacaoRepository, ConsolidacaoRepository>();
 
         return services;
     }

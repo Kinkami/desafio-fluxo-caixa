@@ -64,6 +64,29 @@ public sealed class LancamentoRepository(SqliteConnectionFactory connectionFacto
         return rows.Select(ParaEntidade).ToList();
     }
 
+    public async Task<ResumoDiarioLancamentos> ObterResumoDiarioAsync(DateOnly data, CancellationToken cancellationToken)
+    {
+        const string sql = """
+            SELECT
+                COALESCE(SUM(CASE WHEN Tipo = 'Credito' THEN ValorCentavos ELSE 0 END), 0) AS TotalCreditosCentavos,
+                COALESCE(SUM(CASE WHEN Tipo = 'Debito' THEN ValorCentavos ELSE 0 END), 0) AS TotalDebitosCentavos,
+                COALESCE(MAX(Id), 0) AS UltimoLancamentoId,
+                COUNT(*) AS QuantidadeLancamentos
+            FROM Lancamentos
+            WHERE Data = @Data;
+            """;
+
+        using var connection = await connectionFactory.CriarConexaoAbertaAsync(cancellationToken);
+        var command = new CommandDefinition(sql, new { Data = FormatarData(data) }, cancellationToken: cancellationToken);
+        var row = await connection.QuerySingleAsync<ResumoDiarioRow>(command);
+
+        return new ResumoDiarioLancamentos(
+            ParaDecimal(row.TotalCreditosCentavos),
+            ParaDecimal(row.TotalDebitosCentavos),
+            row.UltimoLancamentoId,
+            checked((int)row.QuantidadeLancamentos));
+    }
+
     private static Lancamento ParaEntidade(LancamentoRow row) => Lancamento.Reconstruir(
         row.Id,
         DateOnly.ParseExact(row.Data, FormatoData, CultureInfo.InvariantCulture),
@@ -90,4 +113,6 @@ public sealed class LancamentoRepository(SqliteConnectionFactory connectionFacto
     private static decimal ParaDecimal(long valorEmCentavos) => valorEmCentavos / 100m;
 
     private sealed record LancamentoRow(long Id, string Data, long ValorCentavos, string Tipo, string CriadoEm);
+
+    private sealed record ResumoDiarioRow(long TotalCreditosCentavos, long TotalDebitosCentavos, long UltimoLancamentoId, long QuantidadeLancamentos);
 }

@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace FluxoCaixa.Tests.Integration;
 
@@ -13,6 +14,12 @@ public sealed class FluxoCaixaApiFactory : WebApplicationFactory<Program>
 {
     private readonly string _databasePath = Path.Combine(Path.GetTempPath(), $"fluxocaixa-tests-{Guid.NewGuid():N}.db");
 
+    /// <summary>
+    /// Definível antes do primeiro CreateClient(); permite testes que dependem de D0/data futura
+    /// controlarem "hoje" sem depender do relógio real do sistema.
+    /// </summary>
+    public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.ConfigureAppConfiguration((_, configBuilder) =>
@@ -22,6 +29,8 @@ public sealed class FluxoCaixaApiFactory : WebApplicationFactory<Program>
                 ["ConnectionStrings:FluxoCaixa"] = $"Data Source={_databasePath}"
             });
         });
+
+        builder.ConfigureServices(services => services.AddSingleton(TimeProvider));
     }
 
     protected override void Dispose(bool disposing)
